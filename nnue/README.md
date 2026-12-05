@@ -47,8 +47,8 @@ Two things the notice is explicit about, and this file repeats because it is whe
 
 - **The obligation is the notice.** ODbL does **not** require the network itself to be
   ODbL-licensed - its share-alike reaches derivative *databases*, not Produced Works.
-- **The network is not GPL merely because GPLv3 code trained it.** A program's licence does not reach
-  the data it processes. `pawnstar-v20.bin` is distributed under this repository's own licence by
+- **The network is not GPL merely because GPLv3 code trained it.** A program's license does not reach
+  the data it processes. `pawnstar-v20.bin` is distributed under this repository's own license by
   choice.
 
 ## Provenance of earlier networks
@@ -119,7 +119,7 @@ from the mirroring switch and never hardcoded**, in every port.
 
 ### Why mirroring needs its own refresh rule, and why getting it wrong is silent
 
-A perspective can be updated incrementally only while its weight bank, its square flip and its colour
+A perspective can be updated incrementally only while its weight bank, its square flip and its color
 flip all stay put; if any changes, every feature row it reads moves. Before mirroring there was one
 way for that to happen, a king crossing a bucket boundary, and the code compared bucket indices.
 Mirroring adds a second, and the two are not the same: on the mirrored map a king stepping
@@ -184,7 +184,7 @@ iteration carries `nodes`, so a `currmove` report reads as a missing node count 
 actually finished.
 
 **This file is a shared asset, not a Rust artifact.** Everything about producing a net — the
-bullet trainer setup, data pipeline, quantisation, verification, SPRT testing, and the full
+bullet trainer setup, data pipeline, quantization, verification, SPRT testing, and the full
 net-shipping checklist — lives in the C++ repository (`nnue/README.md` §6–7 and
 `nnue/int8_quant_study.md` in [pawnstar](https://github.com/reckless-technology/pawnstar), the reference implementation). Nets are
 trained once and shipped to both engines.

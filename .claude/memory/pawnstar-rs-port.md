@@ -48,7 +48,7 @@ engine's own default gave 234,338 / 423,517 / 708,866 here and in C++ against Go
 search divergence; Go is now 64 too.**
 
 The reason it survived is the lesson: the only cross-port gate ever run was `bench`, and **`bench`
-pins 64 MB in all three**, so the gate guarding parity normalised away the one variable that differed.
+pins 64 MB in all three**, so the gate guarding parity normalized away the one variable that differed.
 *A gate that controls for a difference cannot detect it.* Two things now close it - every cross-port
 node count is reported with the `Hash` value printed beside it
 (`claude-skills/reckless-nnue/scripts/node-count-signature.sh`, where `--hash` is mandatory), and the

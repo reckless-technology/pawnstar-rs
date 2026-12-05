@@ -107,7 +107,7 @@ fn handle_getboard(engine: &mut Engine, _args: &[String]) {
     uci_println!("{}", fen);
 }
 
-/// Handle the "license" command: print the engine's own licence and the third-party notices the
+/// Handle the "license" command: print the engine's own license and the third-party notices the
 /// shipped data obliges.
 ///
 /// It exists because a release binary travels on its own. The shipped NNUE net is an Open Database
@@ -136,7 +136,7 @@ fn handle_license(_engine: &mut Engine, _args: &[String]) {
     }
 }
 
-/// The text `license` prints: this engine's licence, then every third-party notice the material it
+/// The text `license` prints: this engine's license, then every third-party notice the material it
 /// distributes obliges. Condensed from THIRD-PARTY-NOTICES.md, which is the full text.
 static LICENSE_NOTICE: &[&str] = &[
     "Pawnstar (Rust) is free software under the GNU General Public License, version 3,",
@@ -160,8 +160,8 @@ static LICENSE_NOTICE: &[&str] = &[
     "Contents License 1.0 (http://opendatacommons.org/licenses/dbcl/1.0/). A trained network",
     "is an ODbL \"Produced Work\": the obligation is this notice. ODbL does not require the",
     "network itself to be ODbL-licensed, and the network is not GPL merely because GPLv3 code",
-    "trained it - a program's licence does not reach the data it processes. The network is",
-    "distributed under this project's own licence, by choice.",
+    "trained it - a program's license does not reach the data it processes. The network is",
+    "distributed under this project's own license, by choice.",
     "",
     "The opening book was built from the Lichess open database",
     "(https://database.lichess.org/), which is dedicated to the public domain under",
@@ -210,7 +210,7 @@ fn handle_uci(engine: &mut Engine, _args: &[String]) {
 }
 
 /// Handle the "setoption" command: "setoption name <Name> value <Value>".
-/// Recognises EvalFile (load a different NNUE net file), Hash (transposition table size in MB,
+/// Recognizes EvalFile (load a different NNUE net file), Hash (transposition table size in MB,
 /// 1..4096), Threads (Lazy SMP search threads), Clear Hash (a button that empties the
 /// transposition table), Move Overhead (ms reserved from each deadline, 0..5000) and OwnBook
 /// (whether to consult the built-in opening book). A numeric option whose value is not an integer
@@ -376,7 +376,7 @@ fn handle_bench(engine: &mut Engine, args: &[String]) {
 
 /// Handle the "go" command: parse time controls and start searching.
 /// Parsed as a small state machine alternating between a keyword and its integer argument.
-/// Recognised keywords: the flags `infinite`/`ponder`, and the value-taking `wtime`/`btime`/
+/// Recognized keywords: the flags `infinite`/`ponder`, and the value-taking `wtime`/`btime`/
 /// `winc`/`binc`/`movetime`/`depth`/`movestogo`/`nodes`, plus `searchmoves` and its move list.
 fn handle_go(engine: &mut Engine, args: &[String]) {
     /// Parser state: whether the next token is a keyword or the pending keyword's integer value.
@@ -413,7 +413,7 @@ fn handle_go(engine: &mut Engine, args: &[String]) {
         let token = args[i].as_str();
         match state {
             State::CollectMoves => {
-                // Collect coordinate-notation moves until the next recognised keyword.
+                // Collect coordinate-notation moves until the next recognized keyword.
                 if token == "ponder"
                     || token == "infinite"
                     || token == "searchmoves"
@@ -438,7 +438,7 @@ fn handle_go(engine: &mut Engine, args: &[String]) {
                     pending = token.to_string(); // a value-taking keyword: its argument is next
                     state = State::AwaitValue;
                 }
-                // else: ignore unrecognised tokens
+                // else: ignore unrecognized tokens
             }
             State::AwaitValue => {
                 state = State::AwaitKeyword;
@@ -634,7 +634,7 @@ pub static HANDLERS: &[Handler] = &[
     Handler {
         function: handle_license,
         name: "license",
-        description: "Display the engine's licence and its third-party notices",
+        description: "Display the engine's license and its third-party notices",
     },
     Handler {
         function: handle_nnue,

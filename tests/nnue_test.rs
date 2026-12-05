@@ -3,9 +3,9 @@
 //! Verifies that the in-engine NNUE forward pass reproduces the trainer's evaluation. The
 //! trainer-side reference evals in `tests/nnue_reference.txt` are the **shipped net's own** — they
 //! are regenerated for every net that ships (nnue/README.md, "Shipping a new net to this repo") —
-//! and agreement to within a couple of centipawns (quantisation rounding) confirms our feature
+//! and agreement to within a couple of centipawns (quantization rounding) confirms our feature
 //! indexing, king bucketing, horizontal mirroring, output-head selection, SCReLU activation,
-//! dequantisation and file format all match the trainer's. v20's 250 agree to **0 cp**.
+//! dequantization and file format all match the trainer's. v20's 250 agree to **0 cp**.
 //!
 //! The C++ takes `<net.bin> <reference.txt>` on the command line and is skipped without them;
 //! here the paths default to the in-repo assets (PAWNSTAR_EVALFILE overrides the net) and the
@@ -16,7 +16,7 @@ mod common;
 use pawnstar::nnue::Network;
 use pawnstar::position::Position;
 
-/// Allowed engine-vs-reference deviation in centipawns (integer-quantisation rounding only).
+/// Allowed engine-vs-reference deviation in centipawns (integer-quantization rounding only).
 const TOLERANCE: i32 = 2;
 
 fn net_path() -> String {
@@ -55,7 +55,7 @@ fn nnue_suite() {
 
     // Two checks per position:
     //  (1) the exact int16 reference (evaluate_exact) matches bullet within ±TOLERANCE — verifies
-    //      feature indexing, SCReLU and dequantisation; and
+    //      feature indexing, SCReLU and dequantization; and
     //  (2) the shipped int8 evaluate stays within INT8_BOUND cp of that reference — guards the
     //      int8 kernel (which deliberately differs from bullet by the SCReLU-into-8-bits requant).
     //
@@ -63,7 +63,7 @@ fn nnue_suite() {
     // positions, 2026-10-30**, and the same 40 in all three ports (C++, Rust and Go each report it).
     // It was 26-28 cp with v12, and the rise is not drift: ONE int8 scale is shared across all eight
     // output heads, so the head carrying the largest weight sets the scale every other head is then
-    // requantised against.
+    // requantized against.
     //
     // A bound sitting exactly on the measured maximum is deliberate here, because this is integer
     // arithmetic: the deviation is exactly 40 on every platform, deterministically, so there is no

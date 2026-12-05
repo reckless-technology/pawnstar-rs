@@ -175,7 +175,7 @@ pub fn evaluate_static_exchange_reference(src_position: &Position, mv: Move) -> 
 
 /// Compute the static exchange evaluation of a capture, resolving the full capture sequence.
 ///
-/// SEE only needs the post-move piece/colour bitboards and occupancy, so rather than a full
+/// SEE only needs the post-move piece/color bitboards and occupancy, so rather than a full
 /// Position make_move this applies just the capturing move to a lightweight SeeBoard. The check
 /// flag is derived directly: a move gives check iff the side that just moved now attacks the
 /// opposing king, which covers direct, discovered, promotion and en-passant-discovered checks

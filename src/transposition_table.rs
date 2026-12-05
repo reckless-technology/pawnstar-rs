@@ -1,4 +1,4 @@
-//! Lockless transposition table (Hyatt XOR trick) memoising search results.
+//! Lockless transposition table (Hyatt XOR trick) memoizing search results.
 //! (Port of `transposition_table.h`.)
 
 use std::sync::atomic::{AtomicU64, AtomicU8, Ordering};
@@ -82,7 +82,7 @@ const _: () = assert!(core::mem::size_of::<AtomicEntry>() == 16);
 /// is detected and read as a miss. Individual 64-bit words are atomic, accessed with relaxed
 /// ordering; the XOR check supplies the cross-word consistency that relaxed ordering does not.
 pub struct TranspositionTable {
-    table: Box<[AtomicEntry]>, // Indexed using Zobrist hash; value-initialised to 0.
+    table: Box<[AtomicEntry]>, // Indexed using Zobrist hash; value-initialized to 0.
     size: usize,               // Number of cells in table (a power of two).
     mask: usize,               // size - 1; index = hash & mask (avoids a runtime modulo).
     generation: AtomicU8,      // Current generation; bumped by age(). (AtomicU8 because age()

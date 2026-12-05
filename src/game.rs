@@ -308,7 +308,7 @@ impl Game {
                             move_index as i32,
                         )
                         .score();
-                    if state.is_cancelled() {
+                    if state.is_canceled() {
                         break;
                     }
                     move_list[move_index].assign_score(score);
@@ -364,7 +364,7 @@ impl Game {
             }
         }
         let mut best_move = move_list[0];
-        // Cancelled inside a pass. The moves that finished first are the cheap ones, and their
+        // Canceled inside a pass. The moves that finished first are the cheap ones, and their
         // depth-3 scores miss what a deeper search sees (the depth-1 pass sees less still), so
         // prefer the root's table move when its entry is deeper than the pass. A pass can re-enter
         // the root through a repetition and `search` then stores it, but such an entry is shallower

@@ -11,12 +11,12 @@ use core::mem::MaybeUninit;
 /// 256-entry move list per node must not memset 2 KB); only the live prefix `[..len]` is ever
 /// read, through the safe accessors below.
 pub struct StackList<T: Copy, const N: usize> {
-    data: [MaybeUninit<T>; N], // Backing fixed-size storage (only [..len] is initialised).
+    data: [MaybeUninit<T>; N], // Backing fixed-size storage (only [..len] is initialized).
     len: usize,                // Number of in-use elements (the C++ `end_` iterator).
 }
 
 impl<T: Copy, const N: usize> StackList<T, N> {
-    /// Construct an empty list. The storage is uninitialised, as in C++.
+    /// Construct an empty list. The storage is uninitialized, as in C++.
     #[inline(always)]
     pub fn new() -> Self {
         StackList {

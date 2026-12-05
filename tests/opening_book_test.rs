@@ -1,7 +1,7 @@
 //! Unit tests for the opening book, focused on the '?' (questionable) move suffix.
 //! (Port of `test/opening_book_test.cpp`.)
 //!
-//! A questionable move (written "f2f4?" in the book) must be recognised and replayed so the rest
+//! A questionable move (written "f2f4?" in the book) must be recognized and replayed so the rest
 //! of the line parses, but must never be returned by get_move. The move that follows it in the
 //! line must still be recorded and selectable. These tests build a tiny book in a temp file and
 //! assert exactly that.

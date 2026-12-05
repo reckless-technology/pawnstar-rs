@@ -1,4 +1,4 @@
-//! Small lockless cache memoising NNUE evaluations by Zobrist hash. (Port of `eval_cache.h`.)
+//! Small lockless cache memoizing NNUE evaluations by Zobrist hash. (Port of `eval_cache.h`.)
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -6,7 +6,7 @@ use crate::generated_data::ZobristT;
 
 /// Lockless cache of NNUE evaluation results, keyed by Zobrist hash.
 ///
-/// An NNUE evaluation is a pure function of the position, so memoising it across the search tree
+/// An NNUE evaluation is a pure function of the position, so memoizing it across the search tree
 /// (and across transpositions) lets a cache hit skip the per-node forward pass. Each entry is a
 /// single 64-bit atomic packing a 48-bit key check (the top 48 bits of the hash) and a 16-bit
 /// score, so loads/stores are atomic with no torn values and no locks — shared freely by all

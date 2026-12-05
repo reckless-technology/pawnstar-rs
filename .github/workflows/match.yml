@@ -1,6 +1,6 @@
 name: Match
 
-# A strength match between two builds of this engine, played on GitHub-hosted runners through the organisation's
+# A strength match between two builds of this engine, played on GitHub-hosted runners through the organization's
 # shared match workflow (reckless-technology/pawnstar, .github/workflows/match-core.yml; its guide is docs/match-core.md
 # there). Manual only: nothing here runs on a push or a pull request. It replaces the hand-run matches on lin-0, which
 # is the one self-hosted Linux machine and, while a timed match runs on it, makes every private repository unpushable.
@@ -19,7 +19,7 @@ name: Match
 # A workflow_dispatch workflow cannot be dispatched until its file is on the default branch, so an edit is tried from
 # its own branch with `gh workflow run match.yml --ref <branch>` once the branch also has a temporary `push` trigger.
 #
-# Capacity: the organisation shares about 60 concurrent hosted jobs across its public repositories, and the shared
+# Capacity: the organization shares about 60 concurrent hosted jobs across its public repositories, and the shared
 # workflow keeps max-parallel at 40. Keep proof runs to a handful of chunks.
 
 on:
@@ -53,7 +53,7 @@ on:
         description: 'Fixed search depth instead of a time control (empty = use the time control)'
         default: ''
       games:
-        description: 'Total games (rounded up to whole colour-reversed pairs)'
+        description: 'Total games (rounded up to whole color-reversed pairs)'
         default: '4000'
       chunks:
         description: 'Number of chunk jobs'

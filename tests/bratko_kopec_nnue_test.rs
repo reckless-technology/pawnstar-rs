@@ -4,7 +4,7 @@
 //! Searches the 24 positions in the CASES array with the NNUE evaluator and checks the *move*
 //! (the classic Bratko-Kopec metric — did the engine find a good move). A position is "solved"
 //! when the move found is among that position's accepted moves. The search is single-threaded by
-//! default (PAWNSTAR_THREADS honoured) so it is deterministic, and the suite is a hard gate: it
+//! default (PAWNSTAR_THREADS honored) so it is deterministic, and the suite is a hard gate: it
 //! must solve all 24.
 //!
 //! The C++ takes [net.bin] [depth] on the command line; here the net defaults to the in-repo
@@ -110,7 +110,7 @@ fn bratko_kopec_nnue_suite() {
     let mut game = Box::new(Game::new());
     // Default to a deterministic single-threaded search so the suite is reproducible (Lazy SMP
     // makes even a fixed-depth search non-deterministic). The C++ setenv("PAWNSTAR_THREADS","1",
-    // overwrite=0); here the constructor already honoured any caller-set PAWNSTAR_THREADS, so
+    // overwrite=0); here the constructor already honored any caller-set PAWNSTAR_THREADS, so
     // only apply the single-thread default when the env is absent.
     if std::env::var("PAWNSTAR_THREADS").is_err() {
         game.thread_count = 1;

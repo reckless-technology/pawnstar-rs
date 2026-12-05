@@ -40,12 +40,12 @@ impl BookPrng {
 /// of a move in the list is proportional to the likelihood that we want to play it.
 ///
 /// A move written with a trailing '?' suffix in the book file (e.g. "f2f4?") is *questionable*:
-/// it is a legal move that the engine recognises and replays so that the rest of the line is
+/// it is a legal move that the engine recognizes and replays so that the rest of the line is
 /// still parsed, but which the engine will never itself select. Questionable moves are kept in a
 /// separate map for display only; get_move never returns them.
 pub struct OpeningBook {
     book: BTreeMap<ZobristT, Vec<Move>>, // Map of position hash to playable moves (with repeats).
-    questionable: BTreeMap<ZobristT, Vec<Move>>, // Recognised-but-never-played '?' moves (display only).
+    questionable: BTreeMap<ZobristT, Vec<Move>>, // Recognized-but-never-played '?' moves (display only).
     prng: Mutex<BookPrng>,                       // PRNG used to randomly select among book moves.
 }
 
@@ -104,7 +104,7 @@ impl OpeningBook {
         for (mv, freq) in &move_counts {
             println!("{:<8} {:3}", mv.to_string(), freq);
         }
-        // Questionable moves are recognised but never played; show them flagged with '?'.
+        // Questionable moves are recognized but never played; show them flagged with '?'.
         if let Some(q_moves) = self.questionable.get(&position.hash) {
             let mut q_counts: HashMap<Move, i32> = HashMap::new();
             for &mv in q_moves {
@@ -135,7 +135,7 @@ impl OpeningBook {
             if move_string.as_bytes()[0] == b'#' {
                 return true; // Done with this line.
             }
-            // A trailing '?' marks a questionable move: recognise and replay it, but never select it.
+            // A trailing '?' marks a questionable move: recognize and replay it, but never select it.
             let questionable = move_string.ends_with('?');
             if questionable {
                 move_string = &move_string[..move_string.len() - 1];

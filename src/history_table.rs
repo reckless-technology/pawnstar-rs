@@ -32,7 +32,7 @@ pub fn apply_gravity(entry: &mut i32, bonus: i32) {
 /// Butterfly history table tracking which moves raised alpha or caused a beta cutoff.
 /// Moves are indexed by side to move and from/to square, pooling statistics across all plies.
 /// The table is per-thread (owned by SearchState) under Lazy SMP — each search thread has its
-/// own — so the counts are plain (non-atomic): there is no cross-thread access to synchronise.
+/// own — so the counts are plain (non-atomic): there is no cross-thread access to synchronize.
 ///
 /// Storage is signed (i32): the main search updates entries with a depth-weighted bonus/malus and a
 /// gravity term (apply_bonus), and the malus drives entries negative. Quiescence stays on the simple

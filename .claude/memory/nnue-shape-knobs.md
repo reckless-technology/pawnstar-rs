@@ -87,7 +87,7 @@ is a latent red CI. **That was reverted the same day** — the bound is 40 in al
 The reasoning that beat it:
 
 - The rise is not drift. **One int8 scale is shared across all eight output heads**, so the head
-  carrying the largest weight sets the scale that every other head is requantised against. 40 is what
+  carrying the largest weight sets the scale that every other head is requantized against. 40 is what
   this shape produces, not a value creeping toward a limit.
 - It is **integer arithmetic**, so the deviation is exactly 40 on every platform, deterministically.
   There is no marginal pass to tip over — this is not a tolerance whose headroom has been spent. The

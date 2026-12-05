@@ -79,7 +79,7 @@ impl Position {
         }
     }
 
-    /// Whether a square is attacked by a colour.
+    /// Whether a square is attacked by a color.
     #[inline(always)]
     pub fn is_attacked(&self, s: Square, c: Color) -> bool {
         self.attacks_to(s, c).is_not_empty()
@@ -671,9 +671,9 @@ impl Position {
                 x += c as i32 - '0' as i32; // '0' is a no-op skip: some non-standard FENs emit it
                 continue;
             }
-            // The board field is untrusted, so every placement is validated: an unrecognised piece
+            // The board field is untrusted, so every placement is validated: an unrecognized piece
             // letter, or a file/rank that has run off the board, aborts the parse and returns a
-            // kingless position (which from_string rejects in favour of the start position).
+            // kingless position (which from_string rejects in favor of the start position).
             // Without this, `position fen garbage` walked x past 7 and indexed a 64-entry table out
             // of range.
             let (color, name_index) = match (WHITE_PIECE_NAMES.find(c), BLACK_PIECE_NAMES.find(c)) {

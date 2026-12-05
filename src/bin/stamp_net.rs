@@ -1,7 +1,7 @@
-//! Stamp a quantised NNUE net into the shared Reckless `RNNUE1` container.
+//! Stamp a quantized NNUE net into the shared Reckless `RNNUE1` container.
 //! (Port of `tools/stamp_net.cpp`.)
 //!
-//! The bullet trainer writes a headerless quantised net; this tool wraps it in the 64-byte
+//! The bullet trainer writes a headerless quantized net; this tool wraps it in the 64-byte
 //! `RNNUE1` header — the architecture taken from *this build's* `nnue` constants, the king-bucket
 //! map's checksum from this build's own map, and a CRC-64/XZ over the payload — so a file of
 //! another shape, or of this shape with the buckets meaning something else, or one corrupted in

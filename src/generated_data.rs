@@ -2,7 +2,7 @@
 //! intervening-squares masks and Zobrist hashes) used by pawnstar for hashing, move generation
 //! and attack detection. (Port of `generated_data.h`.)
 //!
-//! The C++ computes these once at program startup (dynamic initialisation of `inline const`
+//! The C++ computes these once at program startup (dynamic initialization of `inline const`
 //! globals). Here the pure-array tables (rays, attacks, Zobrist) are `const` — evaluated at
 //! compile time by the exact same algorithms — and the heap-backed magic tables are `LazyLock`
 //! statics computed once at first use.
@@ -380,7 +380,7 @@ impl Xorshift64Star {
 }
 
 /// Compute all three Zobrist tables from the shared fixed-seed PRNG, in the mandatory draw order.
-/// (The C++ relies on dynamic-initialisation order of three globals; computing them in one const
+/// (The C++ relies on dynamic-initialization order of three globals; computing them in one const
 /// function makes the order explicit and compile-time.)
 const fn make_zobrist_tables() -> ([[[ZobristT; 64]; 6]; 2], [ZobristT; 16], [ZobristT; 64]) {
     let mut prng = Xorshift64Star {
@@ -429,7 +429,7 @@ const fn make_zobrist_tables() -> ([[[ZobristT; 64]; 6]; 2], [ZobristT; 16], [Zo
 
 // ── Precomputed magic multipliers ────────────────────────────────────────────────────────────
 // Known-good collision-free magics for the occupancy masks above, found once by an offline
-// randomised search (see dump_magics for the generator) and baked in here so startup just fills
+// randomized search (see dump_magics for the generator) and baked in here so startup just fills
 // the attack tables — no per-launch search.
 #[rustfmt::skip]
 pub const BISHOP_MAGIC_NUMBERS: [u64; 64] = [

@@ -19,7 +19,7 @@ mod imp {
 
     /// Find-or-create the counter slot for a name and return a stable reference to it.
     /// Slots are leaked (never freed) so the references cached at each `increment!` call site
-    /// remain valid for the program's lifetime. Creation is serialised so concurrent first-time
+    /// remain valid for the program's lifetime. Creation is serialized so concurrent first-time
     /// creations from worker threads don't race on the map.
     pub fn debug_slot(name: &'static str) -> &'static AtomicI64 {
         let mut map = DEBUG_DICTIONARY.lock().unwrap();

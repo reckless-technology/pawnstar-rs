@@ -63,9 +63,9 @@ impl<'a> SearchState<'a> {
     /// current position), so that is_draw_by_repetition can walk backwards through the full game
     /// history.
     pub fn new(game: &'a Game) -> SearchState<'a> {
-        // Initialise the killer and countermove tables to "no move" (Move::none() is Move{0} — a
-        // value no legal move equals). The C++ documents an uninitialised-read bug here that once
-        // made bench node counts differ across optimisation levels; Rust zero-init is that fix by
+        // Initialize the killer and countermove tables to "no move" (Move::none() is Move{0} — a
+        // value no legal move equals). The C++ documents an uninitialized-read bug here that once
+        // made bench node counts differ across optimization levels; Rust zero-init is that fix by
         // construction.
         let mut state = SearchState {
             game,
@@ -371,7 +371,7 @@ impl<'a> SearchState<'a> {
 
     /// Check whether this thread should abort (the shared stop flag is set).
     #[inline(always)]
-    pub fn is_cancelled(&self) -> bool {
+    pub fn is_canceled(&self) -> bool {
         self.game
             .is_cancel_pending
             .load(std::sync::atomic::Ordering::Relaxed)
@@ -466,8 +466,8 @@ impl<'a> SearchState<'a> {
             self.make_null_move();
             let score = -self.search(depth - 4, ply + 1, -beta, -alpha, &mut dummy, Move::none());
             self.undo_move();
-            if self.is_cancelled() {
-                return SEARCH_CANCELLED_SCORE;
+            if self.is_canceled() {
+                return SEARCH_CANCELED_SCORE;
             }
             if score >= beta {
                 return beta;
@@ -505,7 +505,7 @@ impl<'a> SearchState<'a> {
             self.game
                 .is_cancel_pending
                 .store(true, std::sync::atomic::Ordering::Relaxed);
-            return SEARCH_CANCELLED_SCORE;
+            return SEARCH_CANCELED_SCORE;
         }
         if self.current_position().is_draw_by_material() {
             return DRAW_SCORE;
@@ -600,8 +600,8 @@ impl<'a> SearchState<'a> {
             }
             // Null move pruning, reusing the static eval.
             let null_move_score = self.attempt_null_move(depth, ply, alpha, beta, eval_score);
-            if self.is_cancelled() {
-                return SEARCH_CANCELLED_SCORE;
+            if self.is_canceled() {
+                return SEARCH_CANCELED_SCORE;
             }
             if null_move_score >= beta {
                 return null_move_score;
@@ -615,7 +615,7 @@ impl<'a> SearchState<'a> {
         let mut has_raised_alpha = false;
 
         // quiets_tried collects the quiet moves searched at this node (TT move included) so a later
-        // beta cutoff can penalise the ones that failed (the history malus in record_good). Backed by
+        // beta cutoff can penalize the ones that failed (the history malus in record_good). Backed by
         // a stack array to avoid a per-node heap allocation; capped at 64 (deeper is rare and the tail
         // matters least). The cutoff move is in the list and is skipped inside record_good.
         let mut quiets_buf = [Move::none(); 64];
@@ -629,8 +629,8 @@ impl<'a> SearchState<'a> {
                 let score = self
                     .search_single_move(depth, ply, alpha, beta, t.mv, &mut pv, 0)
                     .score();
-                if self.is_cancelled() {
-                    return SEARCH_CANCELLED_SCORE;
+                if self.is_canceled() {
+                    return SEARCH_CANCELED_SCORE;
                 }
                 if score >= beta {
                     increment!("table move beta cutoffs");
@@ -722,7 +722,7 @@ impl<'a> SearchState<'a> {
             }
 
             // Record this quiet move as tried before searching it, so a cutoff by a later sibling
-            // penalises it (the eventual cutoff move is excluded inside record_good).
+            // penalizes it (the eventual cutoff move is excluded inside record_good).
             if mv.is_quiet() && quiets_len < 64 {
                 quiets_buf[quiets_len] = mv;
                 quiets_len += 1;
@@ -738,8 +738,8 @@ impl<'a> SearchState<'a> {
                     .search_single_move(depth, ply, alpha, beta, mv, &mut pv, move_index as i32)
                     .score();
             }
-            if self.is_cancelled() {
-                return SEARCH_CANCELLED_SCORE;
+            if self.is_canceled() {
+                return SEARCH_CANCELED_SCORE;
             }
             if score >= beta {
                 increment!("beta cutoffs");
@@ -843,8 +843,8 @@ impl<'a> SearchState<'a> {
             self.play_move(mv);
             score = -self.search_quiescent(depth - 1, ply + 1, -beta, -alpha);
             self.undo_move();
-            if self.is_cancelled() {
-                return SEARCH_CANCELLED_SCORE;
+            if self.is_canceled() {
+                return SEARCH_CANCELED_SCORE;
             }
             if score >= beta {
                 increment!("quiescent beta cutoffs");
@@ -961,7 +961,7 @@ impl<'a> SearchState<'a> {
                     .search_single_move(depth, 0, alpha, BETA, mv, &mut child_pv, move_index as i32)
                     .score();
                 move_list[move_index].assign_score(score);
-                if self.is_cancelled() {
+                if self.is_canceled() {
                     return best_move;
                 }
                 if score > alpha {
@@ -1062,7 +1062,7 @@ pub fn scale_by_rule50(score: i32, rule50: i32) -> i32 {
 
 /// Evaluate the current position, assuming neither king is in check and the position is quiet.
 /// NNUE is the only evaluator: after the draw short-circuit this returns the network's score for
-/// the (incrementally maintained) accumulator, memoised by Zobrist hash in the net-specific eval
+/// the (incrementally maintained) accumulator, memoized by Zobrist hash in the net-specific eval
 /// cache, then scaled toward draw by the fifty-move clock (see scale_by_rule50).
 /// (The C++ takes `const SearchState &` with `mutable` accumulator stacks; Rust expresses the
 /// same lazily-updated state as `&mut`.)

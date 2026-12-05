@@ -1,6 +1,6 @@
 {
   // Cargo runs the same on Linux, macOS and Windows, so these tasks need no per-platform form. The dev profile is
-  // optimised (opt-level 3) with overflow checks and debug info: what the launches debug. CI builds and tests release.
+  // optimized (opt-level 3) with overflow checks and debug info: what the launches debug. CI builds and tests release.
   // "setup environment" installs what building, testing, debugging and coverage need on this machine (tools/setup-dev.ps1
   // on Windows, tools/setup-dev.sh on Linux and macOS); "check environment" only reports.
   "version": "2.0.0",

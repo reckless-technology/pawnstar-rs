@@ -2,8 +2,8 @@
 //! (BISHOP_MAGIC_NUMBERS / ROOK_MAGIC_NUMBERS). (Port of `tools/dump_magics.cpp`.)
 //!
 //! The engine itself does NOT search for magics at startup — it fills its attack tables from the
-//! baked constants. This tool runs the one-off randomised search that found those constants and
-//! prints them as ready-to-paste array initialisers. Regenerate (and paste the output back into
+//! baked constants. This tool runs the one-off randomized search that found those constants and
+//! prints them as ready-to-paste array initializers. Regenerate (and paste the output back into
 //! generated_data.rs) only if the occupancy-mask or attack generators change; the search is
 //! deterministic (fixed-seed std::mt19937_64, reproduced exactly below), so an unchanged engine
 //! reproduces byte-identical magics — which also makes this a cross-check that the ported
@@ -62,7 +62,7 @@ fn sparse_magic_candidate(rng: &mut Mt19937_64) -> u64 {
     rng.next() & rng.next() & rng.next()
 }
 
-/// Find a collision-free magic for one square by randomised search.
+/// Find a collision-free magic for one square by randomized search.
 fn find_magic(
     sq: u8,
     mask_fn: fn(u8) -> u64,

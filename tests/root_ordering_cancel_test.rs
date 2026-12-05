@@ -89,7 +89,7 @@ fn replay_one_pass(
         let score = state
             .search_single_move(depth, 0, ALPHA, BETA, *mv, pv, move_index as i32)
             .score();
-        is_interrupted = state.is_cancelled();
+        is_interrupted = state.is_canceled();
         results.push((*mv, if is_interrupted { None } else { Some(score) }));
     }
     results
@@ -98,10 +98,10 @@ fn replay_one_pass(
 /// The ordering passes replayed on a fresh game. Under a node limit the depth-1 pass runs first
 /// with the PV extension off; if it completes, its moves are stably sorted by score and the depth-3
 /// pass runs over them in that order. With no node limit only the depth-3 pass runs.
-fn replay_ordering_pass(max_nodes: u64, is_cancelled_at_start: bool) -> ReplayedPass {
+fn replay_ordering_pass(max_nodes: u64, is_canceled_at_start: bool) -> ReplayedPass {
     let game = fresh_game(max_nodes, 1);
     game.is_cancel_pending
-        .store(is_cancelled_at_start, Ordering::Relaxed);
+        .store(is_canceled_at_start, Ordering::Relaxed);
     let mut move_list = game.current_position().generate_legal_moves();
     let generated: Vec<Move> = (0..move_list.size())
         .map(|index| move_list[index])
@@ -170,7 +170,7 @@ fn describe(pass: &[(Move, Option<i32>)]) -> String {
 /// depth-1 pass takes 1,982 nodes, so the first poll (node 2048) falls inside the depth-3 pass at
 /// every limit from 64 up, and inside the depth-1 pass only when the table is warm.
 fn test_node_limits_inside_the_pass() {
-    let mut cancelled_passes = 0;
+    let mut canceled_passes = 0;
     for max_nodes in [64, 2048, 4096, 16384, 65536, 131072, 262144] {
         let replayed = replay_ordering_pass(max_nodes, false);
         if !replayed.is_cut {
@@ -178,7 +178,7 @@ fn test_node_limits_inside_the_pass() {
         }
         let pass = replayed.moves;
         let finished = pass.iter().filter(|(_, score)| score.is_some()).count();
-        cancelled_passes += 1;
+        canceled_passes += 1;
         // A cut depth-1 pass leaves an interrupted move; a cut depth-3 pass is set aside whole,
         // and the depth-1 ordering (all its moves finished) decides.
         let interrupted = pass.get(finished).map(|(mv, _)| *mv);
@@ -212,7 +212,7 @@ fn test_node_limits_inside_the_pass() {
                 ),
             );
         }
-        // Helpers launch after the pass, so with three threads the cancelled pass picks the same
+        // Helpers launch after the pass, so with three threads the canceled pass picks the same
         // move, and the helpers wind up and join.
         let played_with_helpers = fresh_game(max_nodes, 3).search_root_node();
         check(
@@ -224,8 +224,8 @@ fn test_node_limits_inside_the_pass() {
         );
     }
     check(
-        cancelled_passes > 0,
-        &format!("some limit lands inside the pass ({cancelled_passes})"),
+        canceled_passes > 0,
+        &format!("some limit lands inside the pass ({canceled_passes})"),
     );
 }
 
@@ -302,12 +302,12 @@ fn test_cancel_before_any_move_finished() {
     }
 }
 
-/// Cancelled part-way, with a table entry for the root deeper than the pass, as an earlier search
+/// Canceled part-way, with a table entry for the root deeper than the pass, as an earlier search
 /// of the game leaves one: its move is played, even one the pass never reached, ahead of the best
 /// finished move. An entry at the pass's own depth, or one whose move is not a root move here, is
 /// passed over for the best finished move. The first node limit, doubling from 2048, at which the
-/// pass is cancelled after a move has finished is the one checked.
-fn test_deep_table_move_when_cancelled_part_way() {
+/// pass is canceled after a move has finished is the one checked.
+fn test_deep_table_move_when_canceled_part_way() {
     // A move that is not a root move here (the start position's first move).
     let foreign_move = Position::from_string(START_FEN).generate_legal_moves()[0];
     let mut max_nodes: u64 = 2048;
@@ -352,7 +352,7 @@ fn test_deep_table_move_when_cancelled_part_way() {
         check(
             played == unreached_move,
             &format!(
-                "go nodes {max_nodes}: cancelled after {finished} of {} moves with a depth-{} table move {}: plays it ({}), not the best finished move {}",
+                "go nodes {max_nodes}: canceled after {finished} of {} moves with a depth-{} table move {}: plays it ({}), not the best finished move {}",
                 pass.len(),
                 START_DEPTH + 1,
                 unreached_move.to_string(),
@@ -364,7 +364,7 @@ fn test_deep_table_move_when_cancelled_part_way() {
         check(
             played == expected,
             &format!(
-                "go nodes {max_nodes}: cancelled part-way with a table move only as deep as the pass: plays the best finished move {} ({})",
+                "go nodes {max_nodes}: canceled part-way with a table move only as deep as the pass: plays the best finished move {} ({})",
                 expected.to_string(),
                 played.to_string()
             ),
@@ -373,7 +373,7 @@ fn test_deep_table_move_when_cancelled_part_way() {
         check(
             played == expected,
             &format!(
-                "go nodes {max_nodes}: cancelled part-way with a deep table move {} that is not a root move: plays the best finished move {} ({})",
+                "go nodes {max_nodes}: canceled part-way with a deep table move {} that is not a root move: plays the best finished move {} ({})",
                 foreign_move.to_string(),
                 expected.to_string(),
                 played.to_string()
@@ -391,7 +391,7 @@ fn root_ordering_cancel_suite() {
     }
     test_node_limits_inside_the_pass();
     test_cancel_before_any_move_finished();
-    test_deep_table_move_when_cancelled_part_way();
+    test_deep_table_move_when_canceled_part_way();
     let failures = common::summary("ROOT ORDERING CANCEL TESTS");
     assert_eq!(failures, 0);
 }

@@ -62,7 +62,7 @@ freebook    release the opening book from memory
 dbg         print the DEBUGX diagnostic counters
 dbgclear    reset them
 bench       search the fixed position set to a fixed depth; print the node total and nps
-license     the engine's licence and the third-party notices the shipped net and book oblige
+license     the engine's license and the third-party notices the shipped net and book oblige
 help        list every command
 ```
 
@@ -217,7 +217,7 @@ a move is a pop and there is no unmake logic.
 | Field | Type | Holds |
 |---|---|---|
 | `pieces` | `[Bitboard; 7]` | One bitboard per piece type, indexed by `Piece` (`Pawn` = 1 … `King` = 6). Index 0 is the occupied squares, kept up to date as pieces move, so occupancy is a plain load. |
-| `colors` | `[Bitboard; 2]` | One bitboard per colour. |
+| `colors` | `[Bitboard; 2]` | One bitboard per color. |
 | `squares` | `[Piece; 64]` | The piece on each square, for O(1) lookup. |
 | `checkers` | `Bitboard` | The pieces giving check to the side to move, recomputed by `make_move`. |
 | `hash` | `u64` | The Zobrist hash, updated incrementally (computed from scratch only when a FEN is read). |
@@ -231,7 +231,7 @@ a move is a pop and there is no unmake logic.
 
 `Bitboard` ([src/bitboard.rs](src/bitboard.rs)) wraps a `u64`. It has the set operators, `pop_count`, `lsb`, `msb`,
 shifts in all eight compass directions (masking the files that would wrap), and an iterator over its set squares that
-`for s in bitboard` loops use. The rank, file and square-colour masks are `const`.
+`for s in bitboard` loops use. The rank, file and square-color masks are `const`.
 
 ### Move encoding
 
@@ -259,7 +259,7 @@ transposition table they hold the search score, depth, node type and age. A move
 are shared, and a table cell is just two 64-bit words.
 
 A `MoveList` is a `StackList<Move, 256>` ([src/stack_list.rs](src/stack_list.rs)): a fixed array on the stack and a
-length. Its storage is deliberately left uninitialised (`MaybeUninit`), so making one does not clear 2 KB at every
+length. Its storage is deliberately left uninitialized (`MaybeUninit`), so making one does not clear 2 KB at every
 node, and only the live prefix is ever read. Move generation allocates nothing.
 
 `sort_moves` sorts a list by descending score with a **stable insertion sort**: a move shifts left only past strictly
@@ -279,7 +279,7 @@ de-duplicated `attacks` table. Many occupancies share an attack set: a rook squa
 about 100 distinct attack sets, and every square has fewer than 256, so a `u8` index is enough. The indirection
 shrinks the tables about five-fold, to about 155 KB.
 
-The 128 magic multipliers are baked-in constants, found offline by a fixed-seed randomised search (`dump_magics`,
+The 128 magic multipliers are baked-in constants, found offline by a fixed-seed randomized search (`dump_magics`,
 which ports the C++ `std::mt19937_64` exactly and reproduces them bit for bit). The `attacks` and `indices` tables are
 filled from them on first use (`LazyLock`). The builder asserts that no two occupancies with different attack sets
 share a slot, so a changed mask generator cannot pass silently.
@@ -463,7 +463,7 @@ other move advances it, castling included, and the position is a draw once it re
 back through `hash_stack` two plies at a time, starting four plies back, and stop at a clock of zero. A castling does
 not zero the clock, so the walk carries on past it, but the castling rights it gives up are in the hash, so no
 position before it matches. Two earlier matches make a threefold repetition. Insufficient material covers K v K,
-K+minor v K, and K+B v K+B with the bishops on the same colour.
+K+minor v K, and K+B v K+B with the bishops on the same color.
 
 #### Quiescence
 
@@ -582,8 +582,8 @@ lands in `pawnstar`, `pawnstar-rs` and `pawnstar-go` together or not at all — 
 one new bench signature in all three. See
 [nnue/README.md](nnue/README.md), "The two network shapes".
 
-**Feature index.** A piece's row is `bank + (colour ^ colour_flip)·384 + (type − 1)·64 + (square ^ square_flip)`,
-where the bank, the square flip (`^ 0x38` for the black perspective, plus `^ 0x07` when mirrored) and the colour flip
+**Feature index.** A piece's row is `bank + (color ^ color_flip)·384 + (type − 1)·64 + (square ^ square_flip)`,
+where the bank, the square flip (`^ 0x38` for the black perspective, plus `^ 0x07` when mirrored) and the color flip
 are one `nnue::Perspective` value. They are gathered into one value because the incremental update is valid only
 while all three stay put, and comparing just the bank is **silently** wrong once mirroring is on: a king stepping
 d1 → e1 keeps its bucket while every row it reads moves. The feature-transformer weights are 6144 × 1024 `i16`,
@@ -595,7 +595,7 @@ catches up only when an evaluation actually needs it, which is on an eval-cache 
 up-to-date ancestor, then copies and updates one ply at a time. A node that cuts off before evaluating (a TT cutoff,
 RFP, null move or LMP) pays nothing.
 
-`Network::update` finds the changed squares straight from the parent's and child's colour bitboards. A move changes
+`Network::update` finds the changed squares straight from the parent's and child's color bitboards. A move changes
 two to four of them, and captures, en passant, castling and promotion all fall out the same way. Only those columns
 are added or subtracted, in both perspectives. A king move that changes its perspective's bank *or its mirroring*
 moves every row that perspective reads, so that side is rebuilt from scratch and the other is diffed — one comparison
@@ -605,7 +605,7 @@ of the whole `Perspective`, which cannot miss either case. The `i16` arithmetic 
 **The output layer** runs in **int8** on the search's path (`evaluate`):
 
 - each SCReLU activation, `clamp(x, 0, 255)²`, is shifted right by 9 into `u8` (0–127);
-- it is multiplied by the output weights, requantised to `i8` at load;
+- it is multiplied by the output weights, requantized to `i8` at load;
 - the products are summed in `i32`, which provably cannot overflow and lets LLVM vectorise the loop.
 
 The result is bit-identical to the C++ scalar, AVX2 and AVX-VNNI kernels, and within a bounded 40 cp (which is
@@ -703,7 +703,7 @@ and runs searches on a worker thread so `stop` and `ponderhit` are heard during 
 | `eval` | The search's full evaluation: draw short-circuit, cache, fifty-move scaling. |
 | `nnue` | The raw network output, unscaled. |
 | `getboard`, `bookmoves`, `freebook`, `dbg`, `dbgclear`, `help` | Diagnostics: the FEN, the book's moves, freeing the book, the DEBUGX counters and their reset, and the command list. |
-| `license` | The engine's licence and its third-party notices, condensed from [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The shipped net is an ODbL "Produced Work" of the Leela Chess Zero training data, and ODbL asks the attribution accompany it: a release binary downloaded on its own carries the notice this way. Printing only - it touches no engine state. |
+| `license` | The engine's license and its third-party notices, condensed from [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The shipped net is an ODbL "Produced Work" of the Leela Chess Zero training data, and ODbL asks the attribution accompany it: a release binary downloaded on its own carries the notice this way. Printing only - it touches no engine state. |
 
 | Option | Type | Default | Effect |
 |---|---|---|---|
@@ -792,13 +792,13 @@ the image's own is 3.2 and the UCI shell suite would skip without a bash >= 4. T
 | File | What it is |
 |---|---|
 | `pawnstar-rs-<version>-windows-x86_64.exe` | the engine, Authenticode-signed through SSL.com eSigner (Jonathan Reckless) |
-| `pawnstar-rs-<version>-macos-arm64.zip` | the engine for Apple silicon, signed with a Developer ID (hardened runtime) and notarised by Apple |
+| `pawnstar-rs-<version>-macos-arm64.zip` | the engine for Apple silicon, signed with a Developer ID (hardened runtime) and notarized by Apple |
 | `pawnstar-rs-<version>-linux-x86_64` | the engine for Linux |
 | `pawnstar-rs-<version>-docs-html.zip` | the API documentation |
 
-The macOS engine ships in a zip because a bare binary can't carry a stapled notarisation ticket: Gatekeeper looks its
+The macOS engine ships in a zip because a bare binary can't carry a stapled notarization ticket: Gatekeeper looks its
 ticket up online, and the zip keeps the executable bit through a browser's download. The signing runs from
-`tools/sign-macos.sh` and `tools/sign-windows.ps1`, with the organisation's signing secrets (the same ones as its other
+`tools/sign-macos.sh` and `tools/sign-windows.ps1`, with the organization's signing secrets (the same ones as its other
 apps). The Windows binary is signed only in a run that publishes, since every signing spends the eSigner account's
 allowance. A publishing run that would ship an unsigned binary fails.
 
@@ -841,7 +841,7 @@ Some C++ is intentionally not ported:
 
 ## Deviations from the C++
 
-Every deviation preserves the C++'s behaviour. The fifty-move rules are the C++'s and Go's too: castling advances
+Every deviation preserves the C++'s behavior. The fifty-move rules are the C++'s and Go's too: castling advances
 the clock as any other piece move does (FIDE 9.3 and FEN's halfmove clock restart it on a capture or a pawn move
 alone), and a checkmate on the hundredth ply is mate, not the fifty-move draw (FIDE 5.1.1); `fifty_move_clock_test`
 holds both.

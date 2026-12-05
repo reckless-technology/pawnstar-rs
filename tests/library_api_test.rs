@@ -1,7 +1,7 @@
 //! The library's small public helpers that the search itself never calls - the C++ API surface the
 //! port carries one to one (`lib.rs`): bitboard and square conversions, the move list's stack
 //! operations, the history table's reset and maximum, the transposition table's usage figures,
-//! the net header's serialisation and the loader's refusals, the opening book's in-memory form
+//! the net header's serialization and the loader's refusals, the opening book's in-memory form
 //! and its display, the material-draw rules and the FEN reader's fallbacks, and the CPU probe.
 
 mod common;
@@ -380,7 +380,7 @@ fn test_castling_rights_against_the_board() {
             fen: "4k3/8/8/8/8/8/8/rn2K2R w KQ - 0 1",
             expect_rights: "K",
             castling_moves: 1,
-            what: "a rook of the other colour on a1 supports nothing, and the knight keeps it off the king",
+            what: "a rook of the other color on a1 supports nothing, and the knight keeps it off the king",
         },
         Case {
             fen: "4k3/8/8/8/8/8/8/R2K3R w KQ - 0 1",

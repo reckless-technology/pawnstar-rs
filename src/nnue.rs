@@ -74,7 +74,7 @@ const fn max_king_bucket_index() -> usize {
     highest as usize
 }
 
-// Quantisation constants. These MUST match the bullet trainer configuration that produced the net.
+// Quantization constants. These MUST match the bullet trainer configuration that produced the net.
 pub const QA: i32 = 255; // Feature-transformer weight/activation scale (SCReLU clamp).
 pub const QB: i32 = 64; // Output-layer weight scale.
 pub const SCALE: i32 = 400; // Maps the raw network output to centipawns.
@@ -102,7 +102,7 @@ pub const FEATURE_BIAS_COUNT: usize = HIDDEN_SIZE;
 pub const OUTPUT_WEIGHT_COUNT: usize = NUM_OUTPUT_BUCKETS * 2 * HIDDEN_SIZE;
 pub const OUTPUT_BIAS_COUNT: usize = NUM_OUTPUT_BUCKETS;
 
-/// Total size of the quantised weight payload this engine expects: the feature weights, the
+/// Total size of the quantized weight payload this engine expects: the feature weights, the
 /// feature bias and the output weights as little-endian int16, the output biases as little-endian
 /// int32, tightly packed in that order with no padding anywhere.
 pub const NET_PAYLOAD_BYTES: usize =
@@ -301,8 +301,8 @@ pub fn synthetic_net_image() -> Vec<u8> {
         let value = (next_value() >> 56) as i32 - 128;
         image.extend_from_slice(&(value as i16).to_le_bytes());
     }
-    // output_weights: inside int8 range so load's requantisation is near-lossless, which keeps the
-    // incremental test about the accumulator and not about requantisation.
+    // output_weights: inside int8 range so load's requantization is near-lossless, which keeps the
+    // incremental test about the accumulator and not about requantization.
     for _ in 0..OUTPUT_WEIGHT_COUNT {
         let value = (next_value() >> 56) as i32 - 128 + 1;
         image.extend_from_slice(&(value as i16).to_le_bytes());
@@ -496,8 +496,8 @@ pub const KING_BUCKET_MAP: [i32; 64] = if IS_KING_MIRRORING_ENABLED {
     KING_BUCKET_MAP_UNMIRRORED
 };
 
-/// Everything one perspective needs to turn a (colour, piece, square) into a feature row: which
-/// weight bank it reads, and how a square and a colour are oriented into its own view.
+/// Everything one perspective needs to turn a (color, piece, square) into a feature row: which
+/// weight bank it reads, and how a square and a color are oriented into its own view.
 ///
 /// **The whole point of gathering these three into one value is the refresh rule.** A perspective
 /// can only be updated incrementally while all three stay put; if any changes, every feature row
@@ -514,7 +514,7 @@ pub struct Perspective {
     pub bank: usize,
     /// XOR applied to a square: RANK_FLIP for black's view, plus FILE_FLIP if mirrored.
     pub square_flip: usize,
-    /// XOR applied to a piece's colour: 0 for white's view, 1 for black's.
+    /// XOR applied to a piece's color: 0 for white's view, 1 for black's.
     pub color_flip: usize,
 }
 
@@ -547,7 +547,7 @@ pub fn perspective_for(position: &Position, black: bool) -> Perspective {
 }
 
 /// Feature row for a piece in one perspective's bank:
-/// `bank + (colour ^ colour_flip)*384 + (type - 1)*64 + (square ^ square_flip)`.
+/// `bank + (color ^ color_flip)*384 + (type - 1)*64 + (square ^ square_flip)`.
 #[inline(always)]
 fn feature_row(perspective: &Perspective, color: usize, piece: usize, sq: usize) -> usize {
     perspective.bank
@@ -571,8 +571,8 @@ pub fn output_bucket(position: &Position) -> usize {
     ((position.occupied_squares().pop_count() - 2) / DIVISOR) as usize
 }
 
-/// Shared dequantisation tail: SCReLU leaves the dot in QA*QA*QB units; reduce one QA, add the
-/// bias (QA*QB units), apply the eval scale, then remove the remaining QA*QB quantisation ->
+/// Shared dequantization tail: SCReLU leaves the dot in QA*QA*QB units; reduce one QA, add the
+/// bias (QA*QB units), apply the eval scale, then remove the remaining QA*QB quantization ->
 /// centipawns. The result is clamped to ±MAX_EVALUATION: pathological max-material positions can
 /// push the raw net output past int16, which would wrap when stored in the int16 eval cache and
 /// could collide with the mate band. Clamping keeps |eval| below WIN_THRESHOLD so eval and mate
@@ -591,7 +591,7 @@ pub fn dequant(mut output: i64, bias: i32) -> i32 {
 #[repr(align(64))]
 pub struct FeatureWeights(pub [i16; FEATURE_ROWS * HIDDEN_SIZE]);
 
-/// A loaded, quantised NNUE network plus its accumulator/evaluation operations.
+/// A loaded, quantized NNUE network plus its accumulator/evaluation operations.
 /// Owned by the Game; read-only after load() and shared by all Lazy SMP threads (only shared
 /// methods are called concurrently). Default-constructed instances are unloaded (`loaded == false`).
 pub struct Network {
@@ -602,7 +602,7 @@ pub struct Network {
     /// Output weights, head-major: each output head is a contiguous 2 * HIDDEN_SIZE run, the
     /// side-to-move accumulator's half first, then the other.
     output_weights: [i16; OUTPUT_WEIGHT_COUNT],
-    /// Output weights requantised to int8 for the shipped int8 forward pass (Network::evaluate).
+    /// Output weights requantized to int8 for the shipped int8 forward pass (Network::evaluate).
     /// w8 = round(output_weight / output_w_scale) clamped to [-127,127]; the scale keeps the
     /// largest output weight in int8 range (1 for nets whose |weight| <= 127, e.g. the shipped
     /// net). Populated by load so the int8 kernel needs no per-eval setup; the int16 reference
@@ -635,12 +635,12 @@ impl Network {
             .unwrap()
     }
 
-    /// Construct an unloaded network (weights zeroed; the C++ leaves them uninitialised).
+    /// Construct an unloaded network (weights zeroed; the C++ leaves them uninitialized).
     pub fn new() -> Network {
-        // One heap allocation for the 12.6 MB FT bank, zero-initialised without a stack transit.
+        // One heap allocation for the 12.6 MB FT bank, zero-initialized without a stack transit.
         // SAFETY: FeatureWeights is a repr(align(64)) POD array wrapper, for which all-zero bytes
         // are a valid value; alloc_zeroed with its exact Layout produces a properly aligned,
-        // fully initialised instance.
+        // fully initialized instance.
         let feature_weights: Box<FeatureWeights> = unsafe {
             let layout = std::alloc::Layout::new::<FeatureWeights>();
             let ptr = std::alloc::alloc_zeroed(layout) as *mut FeatureWeights;
@@ -665,7 +665,7 @@ impl Network {
         &self.loaded_net_origin
     }
 
-    /// Load quantised weights from an `RNNUE1` net file. A refusal is reported on both stdout and
+    /// Load quantized weights from an `RNNUE1` net file. A refusal is reported on both stdout and
     /// stderr (see `print_net_message_on_both_streams`) and leaves the network exactly as it was,
     /// `loaded_net_origin` still naming the net that is playing. Reads the file into memory and
     /// defers to load_from_memory.
@@ -687,7 +687,7 @@ impl Network {
         self.load_from_memory(&buffer, path)
     }
 
-    /// Load quantised weights from an in-memory image of an `RNNUE1` net file, making the two
+    /// Load quantized weights from an in-memory image of an `RNNUE1` net file, making the two
     /// checks the container mandates, in order: the header (magic, its own checksum, every
     /// architecture field against this engine's compile-time constants, and the king-bucket map's
     /// checksum against this engine's own map), then the payload (its declared size against what
@@ -845,7 +845,7 @@ impl Network {
             self.output_bias[i] = read_i32(payload, p + 4 * i);
         }
 
-        // Requantise the output weights to int8 for the int8 forward pass. The scale keeps the
+        // Requantize the output weights to int8 for the int8 forward pass. The scale keeps the
         // largest-magnitude output weight inside [-127, 127]; for nets whose weights already fit
         // (|w| <= 127, e.g. the shipped net) the scale is 1 and the int8 copy is lossless.
         let mut max_ow: i32 = 0;
@@ -934,9 +934,9 @@ impl Network {
         let bt = perspective_for(to, true);
 
         // Common case (~98%): neither king changed bucket. Find the changed squares directly from
-        // the two colour bitboards (a move touches only 2-4 squares — quiet, capture, en passant,
+        // the two color bitboards (a move touches only 2-4 squares — quiet, capture, en passant,
         // castling and promotion are all handled uniformly) instead of scanning all 12 piece
-        // types. For each square a colour vacated we subtract the piece that was there (read from
+        // types. For each square a color vacated we subtract the piece that was there (read from
         // `from`); for each it now occupies we add the piece now there (read from `to`) — so a
         // promotion's pawn->queen and a capture's two pieces fall out for free. Both perspectives
         // are updated together. A null move (identical placements) does no work. This is

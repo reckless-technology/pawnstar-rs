@@ -2,7 +2,7 @@
 //! while pondering.
 //!
 //! 1. The FEN parser was total-input-hostile. `position fen 8/8` (no kings), `position fen garbage`
-//!    (unrecognised letters), `position fen ///////` and `position fen 99999999/99999999 w` (files
+//!    (unrecognized letters), `position fen ///////` and `position fen 99999999/99999999 w` (files
 //!    walking off the board) all panicked with an index-out-of-bounds — a kingless position makes
 //!    `king_location` the lsb of an empty bitboard (64), which indexes one past every 64-entry
 //!    attack table. An engine that crashes on a malformed line forfeits the game, so parsing is now

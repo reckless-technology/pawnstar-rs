@@ -24,7 +24,7 @@ $ErrorActionPreference = 'Stop'
 # The DLLs the engine may import: Windows' own, on every Windows it runs on - what Rust's standard library calls. The
 # kernel (files, threads, the clock, the console, the executable's own path); ntdll, for the few native calls std makes
 # (NtReadFile and NtWriteFile under its pipes, RtlNtStatusToDosError); bcryptprimitives, its random source
-# (ProcessPrng, for HashMap's seeds); and the synchronisation API set, a part of Windows 8 and later, for
+# (ProcessPrng, for HashMap's seeds); and the synchronization API set, a part of Windows 8 and later, for
 # WaitOnAddress and WakeByAddressAll under its mutexes and condition variables.
 $allowed = @('KERNEL32.dll', 'ntdll.dll', 'bcryptprimitives.dll', 'api-ms-win-core-synch-l1-2-0.dll')
 # The C and C++ runtimes' DLLs, which a static runtime keeps out: named for what they are when one appears.

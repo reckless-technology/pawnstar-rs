@@ -1,7 +1,7 @@
 # Third-party notices
 
 pawnstar-rs is free software under the **GNU General Public License, version 3** (see
-[LICENSE](LICENSE)). That licence covers the engine's own code. This file records the third-party
+[LICENSE](LICENSE)). That license covers the engine's own code. This file records the third-party
 material distributed with it, and the notices that material obliges.
 
 The crate has **no third-party code dependencies at all**: `Cargo.toml` declares no dependencies and
@@ -27,8 +27,8 @@ in this engine's binary — was trained **entirely** on Leela Chess Zero self-pl
 |---|---|
 | Source | **Leela Chess Zero self-play training data** |
 | Source home | <https://storage.lczero.org/files/training_data/> |
-| Database licence | **ODbL-1.0** — <http://opendatacommons.org/licenses/odbl/1.0/> |
-| Contents licence | **DbCL-1.0** — <http://opendatacommons.org/licenses/dbcl/1.0/> |
+| Database license | **ODbL-1.0** — <http://opendatacommons.org/licenses/odbl/1.0/> |
+| Contents license | **DbCL-1.0** — <http://opendatacommons.org/licenses/dbcl/1.0/> |
 | Runs used | `test91` (62.83% of the training pool) and `test60` (37.17%) |
 | Pool size | 6,143,698,748 positions |
 
@@ -50,14 +50,14 @@ lives), one per run, reproduced here verbatim.
 ### What the obligation is, and what it is not
 
 - **The obligation is the notice.** ODbL asks that a Produced Work carry an attribution naming the
-  source database and its licence. That is what this section is.
+  source database and its license. That is what this section is.
 - **ODbL does not require the network itself to be ODbL-licensed.** A Produced Work is not a
   derivative database, and ODbL's share-alike applies to derivative *databases*, not to works
-  produced from one. `nnue/pawnstar-v20.bin` is distributed under this repository's own licence.
+  produced from one. `nnue/pawnstar-v20.bin` is distributed under this repository's own license.
 - **The network is not GPL merely because GPLv3 code trained it.** The trainer and the extraction
-  tools being GPLv3 says nothing about the licence of their output; a program's licence does not
+  tools being GPLv3 says nothing about the license of their output; a program's license does not
   reach the data it processes. The network is distributed under the GPLv3 as a deliberate choice of
-  this project, not as a consequence of either licence.
+  this project, not as a consequence of either license.
 - **DbCL-1.0** covers the *contents* of the database — the individual positions and their labels —
   and places them in the public domain as far as the publisher is able. Nothing further is owed for
   them beyond the notice above.
@@ -91,7 +91,7 @@ freely available, so the credit is given because it is right. Nobody downstream 
 inherits a condition from this section — there is none to inherit, and the book carries no third
 party's restriction.
 
-That matters here for a reason worth recording. **The book this replaced did not have a licence
+That matters here for a reason worth recording. **The book this replaced did not have a license
 anybody could point to.** It was derived from TSCP's `book.txt` and was described throughout all three
 ports as public domain; TSCP is Copyright 1997 Tom Kerrigan, and the only permission ever located for
 it was an informal 2002 email allowing use "as long as you're not making any money off of it" — a
@@ -118,7 +118,7 @@ data, and the record should show where they came from. See
 - **bullet** (the NNUE trainer, MIT). The C++ repository ships two files adapted from bullet's
   examples and carries bullet's MIT notice for them. **Nothing in this crate is adapted from
   bullet**: the trainer and the reference evaluator live in the C++ repository, and this port's
-  `src/nnue.rs` only *matches* bullet's quantisation, feature indexing and activation by
+  `src/nnue.rs` only *matches* bullet's quantization, feature indexing and activation by
   specification, as the inference side of a net format must. No bullet code, and so no bullet
   notice, is distributed from here.
 - **The test suites' position sets** (the perft EPD, the Bratko-Kopec positions) are standard
