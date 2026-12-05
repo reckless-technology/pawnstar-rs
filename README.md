@@ -905,8 +905,9 @@ are untested here for lack of x86 hardware, and any such change must reproduce t
 
 ## License
 
-pawnstar-rs is free software, licensed under the **GNU General Public License, version 3** (GPLv3). You may
-redistribute and/or modify it under the terms of that license; it comes with **no warranty**. See the
+pawnstar-rs is free software, licensed under the **GNU General Public License, version 3 only** (GPLv3 only), not
+"version 3 or later". You may redistribute and/or modify it under the terms of that license; it comes with **no
+warranty**. See the
 [LICENSE](LICENSE) file for the full text, or <https://www.gnu.org/licenses/gpl-3.0.html>.
 
 The NNUE network ([nnue/pawnstar-v20.bin](nnue/pawnstar-v20.bin)) and the opening book

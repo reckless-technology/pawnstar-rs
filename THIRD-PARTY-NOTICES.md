@@ -1,8 +1,8 @@
 # Third-party notices
 
-pawnstar-rs is free software under the **GNU General Public License, version 3** (see
-[LICENSE](LICENSE)). That license covers the engine's own code. This file records the third-party
-material distributed with it, and the notices that material obliges.
+pawnstar-rs is free software distributed under the **GNU General Public License, version 3 only** (see
+[LICENSE](LICENSE)); it is not licensed under any later version. That license covers the engine's own code.
+This file records the third-party material distributed with it, and the notices that material obliges.
 
 The crate has **no third-party code dependencies at all**: `Cargo.toml` declares no dependencies and
 `Cargo.lock` holds the single package `pawnstar`, so nothing is vendored, linked or compiled in from

@@ -139,7 +139,7 @@ fn handle_license(_engine: &mut Engine, _args: &[String]) {
 /// The text `license` prints: this engine's license, then every third-party notice the material it
 /// distributes obliges. Condensed from THIRD-PARTY-NOTICES.md, which is the full text.
 static LICENSE_NOTICE: &[&str] = &[
-    "Pawnstar (Rust) is free software under the GNU General Public License, version 3,",
+    "Pawnstar (Rust) is free software under the GNU General Public License, version 3 only,",
     "and comes with NO WARRANTY. See <https://www.gnu.org/licenses/gpl-3.0.html>.",
     "",
     "Third-party notices (the full text is THIRD-PARTY-NOTICES.md in the source):",

@@ -287,8 +287,10 @@ fn test_start_in_repo() {
         "license prints the ODbL/DbCL attribution for the net's training data",
     );
     check(
-        out.contains("GNU General Public License, version 3") && out.contains("Yoshie2000"),
-        "license prints the GPLv3 notice and the withdrawn data's credit",
+        out.contains("GNU General Public License, version 3 only")
+            && !out.contains("or later")
+            && out.contains("Yoshie2000"),
+        "license prints the GPLv3-only notice and the withdrawn data's credit",
     );
     // The opening book's provenance, which is the one claim in this notice that used to be WRONG: the
     // book was derived from TSCP's book.txt and called public domain, and TSCP is Copyright 1997 Tom
