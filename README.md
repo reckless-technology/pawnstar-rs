@@ -2,9 +2,9 @@
 
 A UCI chess engine written in Rust: a mechanical port of the C++
 [Pawnstar](https://github.com/reckless-technology/pawnstar) engine. It has a bitboard board representation with magic
-bitboards, fully legal move generation, a Lazy SMP alpha-beta search, and an NNUE evaluation (1024 wide, 8 king
-buckets). A sibling [Go port](https://github.com/reckless-technology/pawnstar-go) exists too, and all three engines are
-bit-exact with one another.
+bitboards, fully legal move generation, a Lazy SMP alpha-beta search, and an NNUE evaluation (1024 wide, 8 horizontally
+mirrored king buckets, 8 material output heads). A sibling [Go port](https://github.com/reckless-technology/pawnstar-go)
+exists too, and all three engines are bit-exact with one another.
 
 **Bit-exact with the C++ original.** At a fixed depth, single-threaded, this port runs exactly the same search as
 the C++ engine: `bench` = **5,617,906 nodes** at depth 13 (net v20; it was 6,601,454 on v12). The per-position node counts, best moves, PVs, scores and
@@ -571,7 +571,7 @@ into the far half of the board: the perspective itself is mirrored first, so a a
 separates a sheltered king from an active one. (The retired v12 shape used unmirrored file *pairs* — a–b, c–d, e–f,
 g–h — which is why turning mirroring on changes what a bucket means and not merely how many there are.)
 
-**Two shapes, one tree.** The shared architecture every reckless-technology chess engine is moving onto adds
+**Two shapes, one tree.** The shared architecture the four NNUE engines (the three Pawnstars and Trebuchet) use adds
 horizontal **king mirroring** (a perspective whose own king stands on files e–h is mirrored, `square ^ 7`, before
 indexing, and the map becomes `half·4 + min(file, 7 − file)` — per file rather than per file pair) and **8 material
 output heads** (`(piece_count − 2) / 4`). Both are compile-time: the Cargo features `nnue-king-mirroring` and
@@ -613,8 +613,8 @@ exactly what v20's 250 reference positions measure, 2026-10-30; it was 26 on v12
 shared across eight output heads, not drift) of the exact int16 forward pass, `evaluate_exact`. The exact pass is
 kept as the reference that `nnue_test` holds to the trainer's evals.
 
-**The net file** is in the shared Reckless NNUE container, `RNNUE1`: the 64-byte self-describing header every
-reckless-technology chess engine reads, then the weight payload. The header records the architecture - the features
+**The net file** is in the shared Reckless NNUE container, `RNNUE1`: the 64-byte self-describing header all four
+NNUE engines read, then the weight payload. The header records the architecture - the features
 per bucket, the king bucket count, the hidden size, the output bucket count, the architecture flags, the activation,
 QA, QB and the eval scale - plus a CRC-64/XZ of the king-bucket map's 64 entries, the exact payload size, a CRC-64/XZ
 over the payload and one over the header's own first 56 bytes.
